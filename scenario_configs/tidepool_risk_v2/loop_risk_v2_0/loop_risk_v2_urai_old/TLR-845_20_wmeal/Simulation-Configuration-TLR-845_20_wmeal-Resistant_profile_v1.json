@@ -22,7 +22,7 @@
         },
         "pump": {
           "carb_entries": "reusable.carb_doses.resistant_profile_v1",
-          "metabolism_settings": "reusable.metabolism_settings.adolescent_preset_20_v1"
+          "metabolism_settings": "reusable.metabolism_settings.resistant_preset_20_v1"
         }
       }
     },
@@ -47,7 +47,7 @@
               "value": 0.6
             }
           ],
-          "metabolism_settings": "reusable.metabolism_settings.adolescent_preset_20_v1"
+          "metabolism_settings": "reusable.metabolism_settings.resistant_preset_20_v1"
         }
       },
       "controller": null
@@ -67,7 +67,7 @@
         },
         "pump": {
           "carb_entries": "reusable.carb_doses.resistant_profile_v1",
-          "metabolism_settings": "reusable.metabolism_settings.adolescent_preset_20_v1",
+          "metabolism_settings": "reusable.metabolism_settings.resistant_preset_20_v1",
           "target_range": "reusable.mitigations.guardrails.target_range_resistant_v1"
         }
       },
