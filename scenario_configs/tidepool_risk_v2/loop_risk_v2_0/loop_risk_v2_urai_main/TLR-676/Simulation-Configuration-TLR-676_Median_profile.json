@@ -8,7 +8,7 @@
   "base_config": "reusable.simulations.base_median_2_0_v1_urai_main",
   "override_config": [
     {
-      "sim_id": "pre-LoopNoMitigations_t1_median",
+      "sim_id": "pre-Loop_NoMitigations_t1_median",
       "duration_hours": 23.0,
       "patient": {
         "patient_model": {

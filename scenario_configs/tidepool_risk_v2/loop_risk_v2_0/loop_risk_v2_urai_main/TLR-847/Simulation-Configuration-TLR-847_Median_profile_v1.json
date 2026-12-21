@@ -11,7 +11,7 @@
       "sim_id": "pre-Loop_NoMitigations_t1_median",
       "patient": {
         "pump": {
-          "metabolism_settings": "reusable.metabolism_settings.adolescent_preset_70_2hrs_v1"
+          "metabolism_settings": "reusable.metabolism_settings.median_preset_70_2hrs_v1"
           }
         }
       },
@@ -19,16 +19,16 @@
       "sim_id": "pre-noLoop_t1_median",
       "patient": {
         "pump": {
-          "metabolism_settings": "reusable.metabolism_settings.adolescent_preset_70_2hrs_v1"
+          "metabolism_settings": "reusable.metabolism_settings.median_preset_70_2hrs_v1"
           }
         },
       "controller": null
       },
     {
-      "sim_id": "post-Loop_WithMitigations_t1_adolescent",
+      "sim_id": "post-Loop_WithMitigations_t1_median",
       "patient": {
         "pump": {
-          "metabolism_settings": "reusable.metabolism_settings.adolescent_preset_70_2hrs_v1",
+          "metabolism_settings": "reusable.metabolism_settings.median_preset_70_2hrs_v1",
           "target_range": "reusable.mitigations.guardrails.target_range_median_v1"
           }
         },

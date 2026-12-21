@@ -25,7 +25,7 @@
         ]
       }
     },
-    {"sim_id": "pre-Loop_NoMitigations_t1_resistant",
+    {"sim_id": "pre-noLoop_t1_resistant",
       "patient": {
         "pump": {
           "metabolism_settings": {
@@ -38,7 +38,7 @@
       },
       "controller": null
       },
-    {"sim_id": "pre-Loop_NoMitigations_t1_resistant",
+    {"sim_id": "post-Loop-WithMitigations_t1_resistant",
       "patient": {
         "pump": {
           "metabolism_settings": {
