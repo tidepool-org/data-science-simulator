@@ -37,6 +37,7 @@ import json
 import math
 import os
 import glob
+import re
 from dataclasses import dataclass, field, asdict
 from typing import Optional, Union
 
@@ -787,13 +788,22 @@ def get_profile_metrics(tlr_dir, severity_updates=None):
 
 
 def extract_simulation_id(summary_file_path):
-    """Extract 'TLR-XXXX' from a summary_results filename."""
+    """Extract 'TLR-XXXX' from a summary_results filename.
+
+    Matches 'TLR-<digits>' anywhere in the name. This used to split on '-' and look
+    for a part equal to 'TLR', which required the id to be preceded by a '-' --
+    true for the usual 'Simulation-Configuration-TLR-620_*' stem, but not for
+    'TLR-901-Simulation-Configuration_*', where the first part is
+    'summary_results_TLR'. That TLR was silently left out of the severity summaries
+    while the run still reported zero failures.
+
+    The id is the single token after 'TLR-', stopping at '-', '_' or '.', which is
+    what the old split produced: TLR-889-2 and TLR-1146_hi resolve to the parent
+    TLR, and the non-numeric TLR-QAE-417 keeps resolving to TLR-QAE.
+    """
     filename = os.path.basename(summary_file_path)
-    parts = filename.split('-')
-    for i, part in enumerate(parts):
-        if part == 'TLR':
-            return f"TLR-{parts[i + 1].split('.')[0].split('_')[0]}"
-    return None
+    match = re.search(r'TLR-([^-._]+)', filename)
+    return f"TLR-{match.group(1)}" if match else None
 
 
 def resolve_simulation_id(summary_files):
