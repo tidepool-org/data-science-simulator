@@ -519,6 +519,29 @@ class TestResolveSimulationId:
             "summary_results_AAA-nope_median_profile.csv",
         ]) is None
 
+    def test_tlr_prefix_first_filename_still_yields_an_id(self):
+        """TLR-901 names its configs 'TLR-901-Simulation-Configuration_*' instead of
+        the usual 'Simulation-Configuration-TLR-901_*'. Splitting on '-' and looking
+        for an exact 'TLR' part never matches, because the first part is
+        'summary_results_TLR'. The whole TLR was dropped from the severity summaries
+        while the run still reported zero failures."""
+        assert resolve_simulation_id([
+            "summary_results_TLR-901-Simulation-Configuration_median_profile_v1.json.csv",
+        ]) == "TLR-901"
+
+    def test_non_numeric_and_suffixed_ids_keep_resolving_as_before(self):
+        """The id is the token after 'TLR-', stopping at '-', '_' or '.'. Matching
+        digits only would drop the QAE directories, which resolved before."""
+        assert resolve_simulation_id([
+            "summary_results_Simulation-Configuration-TLR-QAE-417_3_resistant_profile.csv",
+        ]) == "TLR-QAE"
+        assert resolve_simulation_id([
+            "summary_results_Simulation-Configuration-TLR-889-2_corr_median_profile.csv",
+        ]) == "TLR-889"
+        assert resolve_simulation_id([
+            "summary_results_Simulation-Configuration-TLR-1146_hi_median_profile.csv",
+        ]) == "TLR-1146"
+
     def test_empty_input_is_none(self):
         assert resolve_simulation_id([]) is None
 
